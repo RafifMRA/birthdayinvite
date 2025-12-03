@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Invitation</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Great+Vibes&family=Montserrat:wght@300;400&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #0a0a0a;
+            background-image: url('background.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            /* Prevent scrollbar from animations */
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 0;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.85);
+            width: 600px;
+            padding: 60px 40px;
+            text-align: center;
+            border: 1px solid #D4AF37;
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.15);
+            position: relative;
+            color: #D4AF37;
+            z-index: 1;
+            backdrop-filter: blur(5px);
+            border-radius: 4px;
+
+            /* Card Animation */
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        /* Inner border decoration */
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            bottom: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            pointer-events: none;
+        }
+
+        .decoration-img {
+            width: 120px;
+            height: auto;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.3));
+
+            /* Floating Animation */
+            animation: float 6s ease-in-out infinite;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.5em;
+            margin: 0 0 10px 0;
+            font-weight: 400;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+
+            /* Text Animation */
+            animation: slideUp 1s ease-out 0.5s backwards;
+        }
+
+        h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2em;
+            letter-spacing: 6px;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            color: #D4AF37;
+
+            animation: slideUp 1s ease-out 0.7s backwards;
+        }
+
+        .content-text {
+            font-size: 1.15em;
+            line-height: 1.9;
+            color: #f0f0f0;
+            margin-bottom: 40px;
+            font-weight: 300;
+            padding: 0 20px;
+
+            animation: slideUp 1s ease-out 0.9s backwards;
+        }
+
+        .details-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 40px 0;
+            padding: 30px 0;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+
+            animation: slideUp 1s ease-out 1.1s backwards;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: center;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .label {
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            color: #D4AF37;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+            min-width: 100px;
+            text-align: right;
+        }
+
+        .value {
+            color: #ffffff;
+            font-size: 1.1em;
+            text-align: left;
+            min-width: 200px;
+        }
+
+        .dress-code {
+            margin-top: 20px;
+            font-family: 'Cinzel', serif;
+            color: #ff6b6b;
+            letter-spacing: 2px;
+            font-size: 1.1em;
+
+            animation: slideUp 1s ease-out 1.3s backwards;
+        }
+
+        .btn-calendar {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 30px;
+            border: 1px solid #D4AF37;
+            background: transparent;
+            color: #D4AF37;
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            font-size: 0.9em;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+
+            animation: slideUp 1s ease-out 1.5s backwards;
+        }
+
+        .btn-calendar:hover {
+            background: #D4AF37;
+            color: #000;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .footer {
+            margin-top: 50px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 2em;
+            color: #D4AF37;
+
+            animation: fadeIn 2s ease-out 2s backwards;
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 700px) {
+            .card {
+                width: 90%;
+                padding: 40px 20px;
+                margin: 20px;
+            }
+
+            h1 {
+                font-size: 3em;
+            }
+
+            .detail-row {
+                flex-direction: column;
+                align-items: center;
+                gap: 5px;
+            }
+
+            .label {
+                text-align: center;
+                min-width: auto;
+            }
+
+            .value {
+                text-align: center;
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="overlay"></div>
+
+    <div class="card">
+        <!-- Decorative Image -->
+        <img src="decoration.png" alt="Celebration" class="decoration-img">
+
+        <h1>A Special Evening</h1>
+        <h2>For You</h2>
+
+        <div class="content-text">
+            My Dearest, Defina Aurellia Ningsih<br><br>
+            To celebrate the wonderful person you are and the joy you bring into my life,
+            I would be honored to have you join me for a special birthday dinner.<br>
+            Please save the date for an evening of fine dining and celebration.
+        </div>
+
+        <div class="details-container">
+            <div class="detail-row">
+                <span class="label">Location</span>
+                <span class="value">The 18th Restaurant and Lounge</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Address</span>
+                <span class="value">The Trans Luxury Hotel</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Date</span>
+                <span class="value">Friday, 5 December 2025</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Time</span>
+                <span class="value">19:00</span>
+            </div>
+        </div>
+
+        <div class="dress-code">
+            Dress Code: Black / Red
+        </div>
+
+        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Birthday+Dinner+Date&dates=20251205T190000/20251205T220000&details=Birthday+Dinner+at+The+18th+Restaurant+and+Lounge&location=The+18th+Restaurant+and+Lounge,+The+Trans+Luxury+Hotel"
+            target="_blank" class="btn-calendar">
+            Add to Calendar
+        </a>
+
+        <div class="content-text" style="margin-top: 30px; margin-bottom: 10px;">
+            I can't wait to celebrate you.
+        </div>
+
+        <div class="footer">
+            With all my love <br>
+            Rafif/Acen
+        </div>
+    </div>
+
+</body>
+
+</html>
